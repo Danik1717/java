@@ -1,17 +1,26 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.function.UnaryOperator;
+
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        String text = "Java text\n".repeat(100_000);
+        TaskC12 task = new TaskC12();
+        System.out.println("Characters: " + text.length());
+        measure("StringBuilder", text, task::buildWithString);
+        measure("Stream with StringBuilder", text, task::buildWithStream);
+        measure("String concat", text, task::concatenateWithString);
+        measure("Stream concat", text, task::concatenateWithStream);
+    }
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+    private static void measure(String label, String text, UnaryOperator<String> operation) {
+        System.out.println("Measuring " + label + "...");
+        long start = System.nanoTime();
+        String result = operation.apply(text);
+        long elapsed = System.nanoTime() - start;
+        if (!text.equals(result)) {
+            throw new IllegalStateException(label + " changed the text.");
         }
+        System.out.printf("%s: %.2f ms%n", label, elapsed / 1_000_000.0);
     }
 }
