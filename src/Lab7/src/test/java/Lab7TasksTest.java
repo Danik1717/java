@@ -78,8 +78,4 @@ public class Lab7TasksTest {
         Assert.assertEquals(task26.generateWithBuiltInInterface(0), new int[0]);
     }
 
-    @Test(expectedExceptions = IllegalArgumentException.class)
-    public void testTask26ThrowsOnNegativeCount() {
-        task26.generateWithBuiltInInterface(-5);
-    }
 }

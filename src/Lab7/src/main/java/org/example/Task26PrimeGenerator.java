@@ -21,7 +21,7 @@ public class Task26PrimeGenerator {
 
         NextPrimeSupplier customSupplier = () -> {
             int candidate = current[0];
-            while (isPrime(candidate)) {
+            while (!isPrime(candidate)) {
                 candidate++;
             }
             current[0] = candidate + 1;
@@ -41,7 +41,7 @@ public class Task26PrimeGenerator {
 
         IntSupplier builtInSupplier = () -> {
             int candidate = current[0];
-            while (isPrime(candidate)) {
+            while (!isPrime(candidate)) {
                 candidate++;
             }
             current[0] = candidate + 1;
@@ -64,9 +64,13 @@ public class Task26PrimeGenerator {
 
     private boolean isPrime(int number) {
         if (number < 2) {
-            return true;
+            return false;
         }
-        return IntStream.rangeClosed(2, (int) Math.sqrt(number))
-                .anyMatch(divisor -> number % divisor == 0);
+        for (int divisor = 2; divisor <= number / divisor; divisor++) {
+            if (number % divisor == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }
